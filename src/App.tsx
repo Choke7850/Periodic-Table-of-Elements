@@ -2,7 +2,11 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { elements, categories } from './data';
 import { useTranslation } from 'react-i18next';
-import { CalculationSystem } from './components/CalculationSystem';
+import { CalculationSystem } from './components/CalculationSystem.tsx';
+import { SmoothCursor } from './components/ui/smooth-cursor';
+import { InteractiveHoverButton } from './components/ui/interactive-hover-button';
+
+import { AnimatedThemeToggler } from './components/ui/animated-theme-toggler';
 
 interface ElementData {
   number: number;
@@ -31,7 +35,7 @@ const ElementBox = ({ el, isActive, lang }: { el: ElementData, isActive: boolean
 
   return (
   <div className="@container w-full h-full relative overflow-hidden">
-    <div className={`absolute inset-0 border-[max(1px,0.12rem)] border-current bg-[#101318] transition-shadow duration-300 ${isActive ? 'shadow-[0_0_2rem_currentColor]' : ''}`}>
+    <div className={`absolute inset-0 border-[max(1px,0.12rem)] border-current bg-zinc-200/60 dark:bg-zinc-900/60 backdrop-blur-md transition-all duration-300 ${isActive ? 'shadow-[0_0_2rem_currentColor]' : ''}`}>
       
       {/* Atomic Number */}
       <span className="absolute top-[4%] left-[6%] text-[18cqw] leading-none font-medium">{el.number}</span>
@@ -204,23 +208,25 @@ export default function App() {
 
   if (showCalcPage) {
     return (
-      <div className="min-h-screen bg-[#101318] text-white p-4 md:p-8 font-sans">
+      <>
+        <SmoothCursor />
+        <div className="min-h-screen bg-zinc-200/60 dark:bg-zinc-900/60 backdrop-blur-md text-zinc-900 dark:text-zinc-50 p-4 md:p-8 font-sans transition-colors duration-300">
         {/* Top Right Controls */}
         <div className="fixed top-4 right-4 z-[250] flex items-center gap-2">
-          <button 
+          <AnimatedThemeToggler className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-1.5 rounded-md text-sm hover:bg-zinc-400/20 dark:hover:bg-zinc-700/40 transition-colors border border-zinc-400/20 dark:border-zinc-700/50 flex items-center justify-center" />
+          <InteractiveHoverButton 
             onClick={() => setShowCalcPage(false)}
-            className="bg-[#1a1f2e] px-3 py-1.5 rounded-md text-sm hover:bg-[#2a3142] transition-colors border border-white/10 flex items-center gap-2"
+            className="text-sm border-zinc-400/20 dark:border-zinc-700/50"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             <span className="hidden sm:inline">Back to Table</span>
-          </button>
+          </InteractiveHoverButton>
           
-          <button 
+          <InteractiveHoverButton 
             onClick={toggleLanguage}
-            className="bg-[#1a1f2e] px-3 py-1.5 rounded-md text-sm hover:bg-[#2a3142] transition-colors border border-white/10 font-medium"
+            className="text-sm border-zinc-400/20 dark:border-zinc-700/50 font-medium"
           >
             {i18n.language === 'th' ? 'EN' : 'TH'}
-          </button>
+          </InteractiveHoverButton>
         </div>
 
         <div className="max-w-4xl mx-auto pt-16">
@@ -231,11 +237,14 @@ export default function App() {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#101318] text-white p-2 sm:p-4 md:p-8 font-sans flex flex-col items-center justify-center relative overflow-hidden" 
+    <>
+      <SmoothCursor />
+      <div className="min-h-screen bg-zinc-200/60 dark:bg-zinc-900/60 backdrop-blur-md text-zinc-900 dark:text-zinc-50 p-2 sm:p-4 md:p-8 font-sans flex flex-col items-center justify-center relative overflow-hidden transition-colors duration-300" 
       onClick={(e) => {
         // Close category focus if clicking on empty space
         if (e.target === e.currentTarget) {
@@ -252,40 +261,34 @@ export default function App() {
       
       {/* Top Right Controls */}
       <div className="fixed top-4 right-4 z-[250] flex items-center gap-2">
+        <AnimatedThemeToggler className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-1.5 rounded-md text-sm hover:bg-zinc-400/20 dark:hover:bg-zinc-700/40 transition-colors border border-zinc-400/20 dark:border-zinc-700/50 flex items-center justify-center" />
         {/* Calculation Button */}
-        <button 
+        <InteractiveHoverButton 
           onClick={() => setShowCalcConfirm(true)}
-          className="bg-[#1a1f2e] px-3 py-1.5 rounded-md text-sm hover:bg-[#2a3142] transition-colors border border-white/10 flex items-center gap-2"
+          className="text-sm border-zinc-400/20 dark:border-zinc-700/50"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
           <span className="hidden sm:inline">{t('calc_btn')}</span>
-        </button>
+        </InteractiveHoverButton>
 
         {/* Language Switcher */}
-        <button 
+        <InteractiveHoverButton 
           onClick={toggleLanguage}
-          className="bg-[#1a1f2e] px-3 py-1.5 rounded-md text-sm hover:bg-[#2a3142] transition-colors border border-white/10 font-medium"
+          className="text-sm border-zinc-400/20 dark:border-zinc-700/50 font-medium"
         >
           {i18n.language === 'th' ? 'EN' : 'TH'}
-        </button>
+        </InteractiveHoverButton>
 
         {/* Login Status */}
-        <button 
+        <InteractiveHoverButton 
           onClick={() => !isLoggedIn && setShowLogin(true)}
-          className={`px-3 py-1.5 rounded-md text-sm transition-colors border flex items-center gap-2 ${isLoggedIn ? 'bg-green-500/10 border-green-500/30 text-green-400 cursor-default' : 'bg-[#1a1f2e] border-white/10 hover:bg-[#2a3142]'}`}
+          className={`text-sm border ${isLoggedIn ? 'bg-green-500/10 border-green-500/30 text-green-600 dark:text-green-400 cursor-default' : 'border-zinc-400/20 dark:border-zinc-700/50'}`}
         >
           {isLoggedIn ? (
-            <>
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="hidden sm:inline">{t('login_status_active')}</span>
-            </>
+            <span className="hidden sm:inline">{t('login_status_active')}</span>
           ) : (
-            <>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-              <span className="hidden sm:inline">{t('login_status_login')}</span>
-            </>
+            <span className="hidden sm:inline">{t('login_status_login')}</span>
           )}
-        </button>
+        </InteractiveHoverButton>
       </div>
 
       {/* How To Use Modal */}
@@ -295,23 +298,23 @@ export default function App() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-zinc-300/80 dark:bg-zinc-950/80 backdrop-blur-sm"
           >
-            <div className="bg-[#1a1f2e] p-8 rounded-xl max-w-md w-full relative border border-white/10 shadow-2xl">
+            <div className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-8 rounded-xl max-w-md w-full relative border border-zinc-400/20 dark:border-zinc-700/50 shadow-2xl">
               <button 
                 onClick={handleCloseHowToUse}
-                className="absolute top-4 right-4 text-white/50 hover:text-white"
+                className="absolute top-4 right-4 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:text-zinc-50"
               >
                 {t('close')}
               </button>
               <h2 className="text-2xl font-bold mb-4">{t('how_to_use')}</h2>
-              <div className="text-white/80 mb-6 space-y-3">
+              <div className="text-zinc-700 dark:text-zinc-300 mb-6 space-y-3">
                 <p>{t('how_to_use_desc_1')}</p>
                 <p>{t('how_to_use_desc_2')}</p>
                 <p>{t('how_to_use_desc_3')}</p>
                 <p>{t('how_to_use_desc_4')}</p>
               </div>
-              <div className="text-sm text-white/50 mt-4 pt-4 border-t border-white/10">
+              <div className="text-sm text-zinc-600 dark:text-zinc-400 mt-4 pt-4 border-t border-zinc-400/20 dark:border-zinc-700/50">
                 chokedatacenter.com
               </div>
             </div>
@@ -326,15 +329,15 @@ export default function App() {
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-0 left-0 right-0 z-[200] p-4 bg-[#1a1f2e] border-t border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]"
+            className="fixed bottom-0 left-0 right-0 z-[200] p-4 bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md border-t border-zinc-400/20 dark:border-zinc-700/50 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] shadow-[0_-10px_40px_rgba(0,0,0,0.5)]"
           >
             <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-sm text-white/80">{t('cookie_desc')}</p>
+              <p className="text-sm text-zinc-700 dark:text-zinc-300">{t('cookie_desc')}</p>
               <div className="flex gap-2">
-                <button onClick={handleRejectCookies} className="px-4 py-2 text-sm rounded-md border border-white/20 hover:bg-white/5 transition-colors">
+                <button onClick={handleRejectCookies} className="px-4 py-2 text-sm rounded-md border border-zinc-400/20 dark:border-zinc-700/50 hover:bg-zinc-400/20 dark:hover:bg-zinc-700/40 transition-colors">
                   {t('reject_all')}
                 </button>
-                <button onClick={handleAcceptCookies} className="px-4 py-2 text-sm rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
+                <button onClick={handleAcceptCookies} className="px-4 py-2 text-sm rounded-md bg-zinc-400/30 dark:bg-zinc-700/50 hover:bg-zinc-400/40 dark:hover:bg-zinc-700/60 text-zinc-900 dark:text-zinc-50 transition-colors">
                   {t('accept_all')}
                 </button>
               </div>
@@ -350,31 +353,31 @@ export default function App() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-zinc-300/80 dark:bg-zinc-950/80 backdrop-blur-sm"
           >
-            <div className="bg-[#1a1f2e] p-8 rounded-xl max-w-md w-full relative border border-white/10 shadow-2xl">
+            <div className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-8 rounded-xl max-w-md w-full relative border border-zinc-400/20 dark:border-zinc-700/50 shadow-2xl">
               <h2 className="text-2xl font-bold mb-2">{t('login_title')}</h2>
-              <p className="text-white/70 mb-6 text-sm">{t('login_desc')}</p>
+              <p className="text-zinc-700 dark:text-zinc-300 mb-6 text-sm">{t('login_desc')}</p>
               
               <div className="space-y-4 mb-6">
                 <div>
-                  <label className="block text-sm font-medium text-white/70 mb-1">{t('username')}</label>
-                  <input type="text" className="w-full bg-black/40 border border-white/10 rounded-md px-4 py-2 text-white focus:outline-none focus:border-blue-500" />
+                  <label className="block text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-1">{t('username')}</label>
+                  <input type="text" className="w-full bg-zinc-200/50 dark:bg-zinc-900/50 border border-zinc-400/20 dark:border-zinc-700/50 rounded-md px-4 py-2 text-zinc-900 dark:text-zinc-50 focus:outline-none focus:border-zinc-400/50 dark:focus:border-zinc-500/50" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-white/70 mb-1">{t('password')}</label>
-                  <input type="password" className="w-full bg-black/40 border border-white/10 rounded-md px-4 py-2 text-white focus:outline-none focus:border-blue-500" />
+                  <label className="block text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-1">{t('password')}</label>
+                  <input type="password" className="w-full bg-zinc-200/50 dark:bg-zinc-900/50 border border-zinc-400/20 dark:border-zinc-700/50 rounded-md px-4 py-2 text-zinc-900 dark:text-zinc-50 focus:outline-none focus:border-zinc-400/50 dark:focus:border-zinc-500/50" />
                 </div>
               </div>
 
               <div className="flex flex-col gap-3">
-                <button onClick={handleLogin} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                <button onClick={handleLogin} className="w-full bg-zinc-400/30 dark:bg-zinc-700/50 hover:bg-zinc-400/40 dark:hover:bg-zinc-700/60 text-zinc-900 dark:text-zinc-50 font-medium py-2 px-4 rounded-md transition-colors">
                   {t('login_btn')}
                 </button>
-                <button onClick={handleLogin} className="w-full bg-white/5 hover:bg-white/10 text-white font-medium py-2 px-4 rounded-md transition-colors border border-white/10">
+                <button onClick={handleLogin} className="w-full bg-zinc-400/10 dark:bg-zinc-700/30 hover:bg-zinc-400/30 dark:hover:bg-zinc-700/50 text-zinc-900 dark:text-zinc-50 font-medium py-2 px-4 rounded-md transition-colors border border-zinc-400/20 dark:border-zinc-700/50">
                   {t('register_btn')}
                 </button>
-                <button onClick={handleSkipLogin} className="w-full text-white/50 hover:text-white text-sm py-2 transition-colors mt-2">
+                <button onClick={handleSkipLogin} className="w-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:text-zinc-50 text-sm py-2 transition-colors mt-2">
                   {t('skip_btn')}
                 </button>
               </div>
@@ -390,19 +393,19 @@ export default function App() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-zinc-300/80 dark:bg-zinc-950/80 backdrop-blur-sm"
           >
-            <div className="bg-[#1a1f2e] p-8 rounded-xl max-w-sm w-full relative border border-white/10 shadow-2xl text-center">
-              <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+            <div className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-8 rounded-xl max-w-sm w-full relative border border-zinc-400/20 dark:border-zinc-700/50 shadow-2xl text-center">
+              <div className="w-16 h-16 bg-zinc-400/30 dark:bg-zinc-700/50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-zinc-900 dark:text-zinc-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
               </div>
               <h2 className="text-xl font-bold mb-2">{t('calc_confirm_title')}</h2>
-              <p className="text-white/70 mb-6 text-sm">{t('calc_confirm_desc')}</p>
+              <p className="text-zinc-700 dark:text-zinc-300 mb-6 text-sm">{t('calc_confirm_desc')}</p>
               
               <div className="flex gap-3 justify-center">
                 <button 
                   onClick={() => setShowCalcConfirm(false)} 
-                  className="px-4 py-2 rounded-md border border-white/20 hover:bg-white/5 transition-colors text-sm"
+                  className="px-4 py-2 rounded-md border border-zinc-400/20 dark:border-zinc-700/50 hover:bg-zinc-400/20 dark:hover:bg-zinc-700/40 transition-colors text-sm"
                 >
                   {t('cancel')}
                 </button>
@@ -411,7 +414,7 @@ export default function App() {
                     setShowCalcConfirm(false);
                     setShowCalcPage(true);
                   }} 
-                  className="px-6 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors text-sm font-medium"
+                  className="px-6 py-2 rounded-md bg-zinc-400/30 dark:bg-zinc-700/50 hover:bg-zinc-400/40 dark:hover:bg-zinc-700/60 text-zinc-900 dark:text-zinc-50 transition-colors text-sm font-medium"
                 >
                   {t('calc_confirm_btn')}
                 </button>
@@ -490,7 +493,7 @@ export default function App() {
               initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
               animate={{ opacity: 1, backdropFilter: 'blur(12px)' }}
               exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-              className="absolute inset-0 bg-[#101318]/70"
+              className="absolute inset-0 bg-zinc-200/60 dark:bg-zinc-950/60 backdrop-blur-md/70"
               onClick={() => setActiveElement(null)}
             />
             
@@ -520,5 +523,6 @@ export default function App() {
         )}
       </AnimatePresence>
     </div>
+    </>
   );
 }

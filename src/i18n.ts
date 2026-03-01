@@ -59,7 +59,18 @@ const resources = {
       "chemical_formula": "สูตรเคมี (เช่น H2O)",
       "mass_kg": "มวล (kg)",
       "time_sec": "เวลา (วินาที)",
-      "energy_joules": "พลังงานรวม (Joules)"
+      "energy_joules": "พลังงานรวม (Joules)",
+      "usage_guide": "คู่มือการใช้งาน",
+      "guide_standard_calc": "เครื่องคิดเลขมาตรฐาน: ใช้สำหรับการคำนวณทางคณิตศาสตร์ทั่วไป",
+      "guide_mass_defect": "มวลพร่องและพลังงานยึดเหนี่ยว: คำนวณพลังงานที่ยึดเหนี่ยวนิวเคลียส โดยการหามวลที่หายไป (Δm) และแปลงเป็นพลังงาน (E = mc²)",
+      "guide_half_life": "ครึ่งชีวิต: คำนวณปริมาณสารกัมมันตรังสีที่เหลืออยู่หลังจากเวลาผ่านไป",
+      "guide_electron_config": "การจัดเรียงอิเล็กตรอน: แสดงการจัดเรียงอิเล็กตรอนในระดับพลังงานต่างๆ ตามเลขอะตอม",
+      "guide_energy_levels": "ระดับพลังงาน: คำนวณพลังงานของอิเล็กตรอนในระดับชั้นพลังงาน n ของอะตอมไฮโดรเจน",
+      "guide_bohr_radius": "รัศมีวงโคจรบอร์: คำนวณรัศมีวงโคจรของอิเล็กตรอนในระดับชั้นพลังงาน n",
+      "guide_photon_energy": "พลังงานโฟตอน: คำนวณพลังงานของแสงจากความยาวคลื่น (E = hc/λ)",
+      "guide_mass_energy": "สมมูลมวล-พลังงาน: แปลงมวลเป็นพลังงานตามสมการ E = mc²",
+      "guide_power_output": "กำลังวัตต์: คำนวณกำลังไฟฟ้าจากพลังงานที่ใช้ไปในเวลาที่กำหนด (P = E/t)",
+      "guide_equation_balancer": "ดุลสมการเคมี: ป้อนสารตั้งต้นและสารผลิตภัณฑ์เพื่อหาค่าสัมประสิทธิ์ที่ทำให้สมการสมดุล"
     }
   },
   en: {
@@ -118,7 +129,18 @@ const resources = {
       "chemical_formula": "Chemical Formula (e.g., H2O)",
       "mass_kg": "Mass (kg)",
       "time_sec": "Time (seconds)",
-      "energy_joules": "Total Energy (Joules)"
+      "energy_joules": "Total Energy (Joules)",
+      "usage_guide": "Usage Guide",
+      "guide_standard_calc": "Standard Calculator: Use for general mathematical calculations.",
+      "guide_mass_defect": "Mass Defect & Binding Energy: Calculate the energy binding the nucleus by finding the missing mass (Δm) and converting it to energy (E = mc²).",
+      "guide_half_life": "Half-Life: Calculate the remaining amount of a radioactive substance after a given time.",
+      "guide_electron_config": "Electron Configuration: Display the electron arrangement in energy levels based on atomic number.",
+      "guide_energy_levels": "Energy Levels: Calculate the energy of an electron in the nth energy level of a hydrogen atom.",
+      "guide_bohr_radius": "Bohr Radius: Calculate the orbital radius of an electron in the nth energy level.",
+      "guide_photon_energy": "Photon Energy: Calculate the energy of light from its wavelength (E = hc/λ).",
+      "guide_mass_energy": "Mass-Energy Equivalence: Convert mass to energy using E = mc².",
+      "guide_power_output": "Power Output: Calculate electrical power from energy used over time (P = E/t).",
+      "guide_equation_balancer": "Equation Balancer: Enter reactants and products to find the coefficients that balance the equation."
     }
   }
 };

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @theme {
   --color-alkali-metal: #ecbe59;
   --color-alkaline-earth-metal: #dee955;
@@ -11,11 +19,64 @@
   --color-other-nonmetal: #52ee61;
   --color-noble-gas: #759fff;
   --color-unknown: #cccccc;
+
+  /* Override zinc colors to support dynamic theme */
+  --color-zinc-50: var(--theme-zinc-50);
+  --color-zinc-100: var(--theme-zinc-100);
+  --color-zinc-200: var(--theme-zinc-200);
+  --color-zinc-300: var(--theme-zinc-300);
+  --color-zinc-400: var(--theme-zinc-400);
+  --color-zinc-500: var(--theme-zinc-500);
+  --color-zinc-600: var(--theme-zinc-600);
+  --color-zinc-700: var(--theme-zinc-700);
+  --color-zinc-800: var(--theme-zinc-800);
+  --color-zinc-900: var(--theme-zinc-900);
+  --color-zinc-950: var(--theme-zinc-950);
+}
+
+:root {
+  /* Light mode (inverted zinc colors) */
+  --theme-zinc-50: #09090b;
+  --theme-zinc-100: #18181b;
+  --theme-zinc-200: #27272a;
+  --theme-zinc-300: #3f3f46;
+  --theme-zinc-400: #52525b;
+  --theme-zinc-500: #71717a;
+  --theme-zinc-600: #a1a1aa;
+  --theme-zinc-700: #d4d4d8;
+  --theme-zinc-800: #e4e4e7;
+  --theme-zinc-900: #f4f4f5;
+  --theme-zinc-950: #fafafa;
+}
+
+.dark {
+  /* Dark mode (default zinc colors) */
+  --theme-zinc-50: #fafafa;
+  --theme-zinc-100: #f4f4f5;
+  --theme-zinc-200: #e4e4e7;
+  --theme-zinc-300: #d4d4d8;
+  --theme-zinc-400: #a1a1aa;
+  --theme-zinc-500: #71717a;
+  --theme-zinc-600: #52525b;
+  --theme-zinc-700: #3f3f46;
+  --theme-zinc-800: #27272a;
+  --theme-zinc-900: #18181b;
+  --theme-zinc-950: #09090b;
 }
 
 body {
-  background-color: #101318;
-  color: white;
+  background-color: var(--theme-zinc-950);
+  color: var(--theme-zinc-50);
+}
+
+* {
+  cursor: none !important;
+}
+
+input,
+textarea,
+select {
+  cursor: text !important;
 }
 
 .grid-cols-18 {

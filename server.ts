@@ -6,6 +6,14 @@ import Database from "better-sqlite3";
 import path from "path";
 import { fileURLToPath } from "url";
 
+declare global {
+  namespace Express {
+    interface Request {
+      userId?: string;
+    }
+  }
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -52,7 +60,7 @@ app.use((req, res, next) => {
 app.get("/api/user/data", (req, res) => {
   try {
     const stmt = db.prepare('SELECT data FROM user_data WHERE user_id = ?');
-    const row = stmt.get(req.userId);
+    const row = stmt.get(req.userId) as any;
     res.json({ data: row ? JSON.parse(row.data) : {} });
   } catch (error) {
     console.error("Error fetching user data:", error);

@@ -5,6 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { CalculationSystem } from './components/CalculationSystem.tsx';
 import { SmoothCursor } from './components/ui/smooth-cursor';
 import { InteractiveHoverButton } from './components/ui/interactive-hover-button';
+import { CoolMode } from './components/ui/cool-mode';
+import { MagicCard } from './components/ui/magic-card';
+import { Particles } from './components/ui/particles';
 
 import { AnimatedThemeToggler } from './components/ui/animated-theme-toggler';
 
@@ -106,6 +109,17 @@ export default function App() {
   const [showCalcPage, setShowCalcPage] = useState(false);
   const [calcResult, setCalcResult] = useState<any>(null);
   const [atomicNumberInput, setAtomicNumberInput] = useState('');
+  const [particleColor, setParticleColor] = useState('#ffffff');
+
+  useEffect(() => {
+    const updateTheme = () => {
+      setParticleColor(document.documentElement.classList.contains('dark') ? '#ffffff' : '#000000');
+    };
+    updateTheme();
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   const activeElData = elements.find(e => e.number === activeElement);
 
@@ -210,27 +224,35 @@ export default function App() {
     return (
       <>
         <SmoothCursor />
-        <div className="min-h-screen bg-zinc-200/60 dark:bg-zinc-900/60 backdrop-blur-md text-zinc-900 dark:text-zinc-50 p-4 md:p-8 font-sans transition-colors duration-300">
-        {/* Top Right Controls */}
-        <div className="fixed top-4 right-4 z-[250] flex items-center gap-2">
-          <AnimatedThemeToggler className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-1.5 rounded-md text-sm hover:bg-zinc-400/20 dark:hover:bg-zinc-700/40 transition-colors border border-zinc-400/20 dark:border-zinc-700/50 flex items-center justify-center" />
-          <InteractiveHoverButton 
-            onClick={() => setShowCalcPage(false)}
-            className="text-sm border-zinc-400/20 dark:border-zinc-700/50"
-          >
-            <span className="hidden sm:inline">Back to Table</span>
-          </InteractiveHoverButton>
-          
-          <InteractiveHoverButton 
-            onClick={toggleLanguage}
-            className="text-sm border-zinc-400/20 dark:border-zinc-700/50 font-medium"
-          >
-            {i18n.language === 'th' ? 'EN' : 'TH'}
-          </InteractiveHoverButton>
-        </div>
-
-        <div className="max-w-4xl mx-auto pt-16">
-          <h2 className="text-3xl font-bold mb-8">{t('calculation')}</h2>
+        <div className="min-h-screen bg-zinc-200/60 dark:bg-zinc-900/60 backdrop-blur-md text-zinc-900 dark:text-zinc-50 p-4 md:p-8 font-sans transition-colors duration-300 relative overflow-hidden">
+        <Particles
+          className="absolute inset-0 z-0"
+          quantity={100}
+          ease={80}
+          color={particleColor}
+          refresh
+        />
+        <div className="max-w-4xl mx-auto pt-4 sm:pt-16 relative z-10">
+          <div className="flex justify-between items-center mb-8 gap-4">
+            <h2 className="text-2xl sm:text-3xl font-bold truncate">{t('calculation')}</h2>
+            <div className="flex items-center gap-2 shrink-0">
+              <AnimatedThemeToggler className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-1.5 rounded-md text-sm hover:bg-zinc-400/20 dark:hover:bg-zinc-700/40 transition-colors border border-zinc-400/20 dark:border-zinc-700/50 flex items-center justify-center" />
+              <InteractiveHoverButton 
+                onClick={() => setShowCalcPage(false)}
+                className="text-sm border-zinc-400/20 dark:border-zinc-700/50"
+              >
+                <span className="hidden sm:inline">Back to Table</span>
+                <span className="sm:hidden">Back</span>
+              </InteractiveHoverButton>
+              
+              <InteractiveHoverButton 
+                onClick={toggleLanguage}
+                className="text-sm border-zinc-400/20 dark:border-zinc-700/50 font-medium"
+              >
+                {i18n.language === 'th' ? 'EN' : 'TH'}
+              </InteractiveHoverButton>
+            </div>
+          </div>
           
           <div className="space-y-6">
             <CalculationSystem />
@@ -268,6 +290,7 @@ export default function App() {
           className="text-sm border-zinc-400/20 dark:border-zinc-700/50"
         >
           <span className="hidden sm:inline">{t('calc_btn')}</span>
+          <span className="sm:hidden">Calc</span>
         </InteractiveHoverButton>
 
         {/* Language Switcher */}
@@ -355,33 +378,41 @@ export default function App() {
             exit={{ opacity: 0, scale: 0.9 }}
             className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-zinc-300/80 dark:bg-zinc-950/80 backdrop-blur-sm"
           >
-            <div className="bg-zinc-300/60 dark:bg-zinc-950/60 backdrop-blur-md p-8 rounded-xl max-w-md w-full relative border border-zinc-400/20 dark:border-zinc-700/50 shadow-2xl">
-              <h2 className="text-2xl font-bold mb-2">{t('login_title')}</h2>
-              <p className="text-zinc-700 dark:text-zinc-300 mb-6 text-sm">{t('login_desc')}</p>
+            <MagicCard className="max-w-sm w-full shadow-2xl rounded-xl p-0 overflow-hidden">
+              <div className="border-b border-zinc-400/20 dark:border-zinc-700/50 p-6 pb-6">
+                <h2 className="text-2xl font-semibold leading-none tracking-tight">{t('login_title')}</h2>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2">{t('login_desc')}</p>
+              </div>
               
-              <div className="space-y-4 mb-6">
-                <div>
-                  <label className="block text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-1">{t('username')}</label>
-                  <input type="text" className="w-full bg-zinc-200/50 dark:bg-zinc-900/50 border border-zinc-400/20 dark:border-zinc-700/50 rounded-md px-4 py-2 text-zinc-900 dark:text-zinc-50 focus:outline-none focus:border-zinc-400/50 dark:focus:border-zinc-500/50" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-1">{t('password')}</label>
-                  <input type="password" className="w-full bg-zinc-200/50 dark:bg-zinc-900/50 border border-zinc-400/20 dark:border-zinc-700/50 rounded-md px-4 py-2 text-zinc-900 dark:text-zinc-50 focus:outline-none focus:border-zinc-400/50 dark:focus:border-zinc-500/50" />
+              <div className="p-6 pt-6">
+                <div className="grid gap-4">
+                  <div className="grid gap-2">
+                    <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{t('username')}</label>
+                    <input type="text" placeholder="name@example.com" className="flex h-9 w-full rounded-md border border-zinc-400/20 dark:border-zinc-700/50 bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300 disabled:cursor-not-allowed disabled:opacity-50" />
+                  </div>
+                  <div className="grid gap-2">
+                    <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">{t('password')}</label>
+                    <input type="password" placeholder="••••••••" className="flex h-9 w-full rounded-md border border-zinc-400/20 dark:border-zinc-700/50 bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 dark:focus-visible:ring-zinc-300 disabled:cursor-not-allowed disabled:opacity-50" />
+                  </div>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3">
-                <button onClick={handleLogin} className="w-full bg-zinc-400/30 dark:bg-zinc-700/50 hover:bg-zinc-400/40 dark:hover:bg-zinc-700/60 text-zinc-900 dark:text-zinc-50 font-medium py-2 px-4 rounded-md transition-colors">
-                  {t('login_btn')}
-                </button>
-                <button onClick={handleLogin} className="w-full bg-zinc-400/10 dark:bg-zinc-700/30 hover:bg-zinc-400/30 dark:hover:bg-zinc-700/50 text-zinc-900 dark:text-zinc-50 font-medium py-2 px-4 rounded-md transition-colors border border-zinc-400/20 dark:border-zinc-700/50">
-                  {t('register_btn')}
-                </button>
-                <button onClick={handleSkipLogin} className="w-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:text-zinc-50 text-sm py-2 transition-colors mt-2">
+              <div className="border-t border-zinc-400/20 dark:border-zinc-700/50 p-6 pt-6 flex flex-col gap-3">
+                <CoolMode>
+                  <button onClick={handleLogin} className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:pointer-events-none disabled:opacity-50 bg-zinc-900 text-zinc-50 hover:bg-zinc-900/90 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-50/90 shadow h-9 px-4 py-2 w-full">
+                    {t('login_btn')}
+                  </button>
+                </CoolMode>
+                <CoolMode>
+                  <button onClick={handleLogin} className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:pointer-events-none disabled:opacity-50 border border-zinc-400/20 dark:border-zinc-700/50 bg-transparent hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 shadow-sm h-9 px-4 py-2 w-full">
+                    {t('register_btn')}
+                  </button>
+                </CoolMode>
+                <button onClick={handleSkipLogin} className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-950 disabled:pointer-events-none disabled:opacity-50 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 h-9 px-4 py-2 w-full mt-1">
                   {t('skip_btn')}
                 </button>
               </div>
-            </div>
+            </MagicCard>
           </motion.div>
         )}
       </AnimatePresence>
@@ -409,15 +440,17 @@ export default function App() {
                 >
                   {t('cancel')}
                 </button>
-                <button 
-                  onClick={() => {
-                    setShowCalcConfirm(false);
-                    setShowCalcPage(true);
-                  }} 
-                  className="px-6 py-2 rounded-md bg-zinc-400/30 dark:bg-zinc-700/50 hover:bg-zinc-400/40 dark:hover:bg-zinc-700/60 text-zinc-900 dark:text-zinc-50 transition-colors text-sm font-medium"
-                >
-                  {t('calc_confirm_btn')}
-                </button>
+                <CoolMode>
+                  <button 
+                    onClick={() => {
+                      setShowCalcConfirm(false);
+                      setShowCalcPage(true);
+                    }} 
+                    className="px-6 py-2 rounded-md bg-zinc-400/30 dark:bg-zinc-700/50 hover:bg-zinc-400/40 dark:hover:bg-zinc-700/60 text-zinc-900 dark:text-zinc-50 transition-colors text-sm font-medium"
+                  >
+                    {t('calc_confirm_btn')}
+                  </button>
+                </CoolMode>
               </div>
             </div>
           </motion.div>
